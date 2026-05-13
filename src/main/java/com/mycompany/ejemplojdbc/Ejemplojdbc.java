@@ -24,7 +24,44 @@ public class Ejemplojdbc {
         // 3. Instanciar el Controlador pasándole la vista y el DAO
         ControladorCancha controlador = new ControladorCancha(vista, dao);
 
-        // 4. Iniciar el proceso de registro
-        controlador.registrarNuevaCancha();
+        int opcion;
+
+        do {
+
+            opcion = vista.mostrarMenu();
+
+            switch (opcion) {
+
+                case 1:
+
+                    controlador.registrarNuevaCancha();
+                    break;
+
+                case 2:
+
+                    controlador.mostrarCanchas();
+                    break;
+
+                case 3:
+
+                    controlador.actualizarCancha();
+                    break;
+
+                case 4:
+
+                    controlador.borrarCancha();
+                    break;
+
+                case 5:
+
+                    System.out.println("Saliendo...");
+                    break;
+
+                default:
+
+                    System.out.println("Opción inválida");
+            }
+
+        } while (opcion != 5);
     }
 }

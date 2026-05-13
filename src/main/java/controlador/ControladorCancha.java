@@ -46,4 +46,43 @@ public class ControladorCancha {
             vista.mostrarMensaje("Ocurrió un error al intentar registrar la cancha.");
         }
     }
+   public void mostrarCanchas() {
+
+    vista.mostrarMensaje("--- LISTA DE CANCHAS ---");
+
+    modeloDAO.consultarCanchas();
+}
+
+public void actualizarCancha() {
+
+    int id = vista.pedirId();
+    int nuevaCapacidad = vista.pedirCapacidad();
+
+    boolean exito = modeloDAO.actualizarCapacidad(id, nuevaCapacidad);
+
+    if (exito) {
+
+        vista.mostrarMensaje("Capacidad actualizada correctamente");
+
+    } else {
+
+        vista.mostrarMensaje("No se pudo actualizar");
+    }
+}
+
+public void borrarCancha() {
+
+    int id = vista.pedirId();
+
+    boolean exito = modeloDAO.eliminarCancha(id);
+
+    if (exito) {
+
+        vista.mostrarMensaje("Cancha eliminada correctamente");
+
+    } else {
+
+        vista.mostrarMensaje("No se pudo eliminar");
+    }
+}
 }
